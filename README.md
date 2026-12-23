@@ -32,7 +32,8 @@ page through the same local HTTP API.
 > [!TIP]
 > **Want more from your clock?** [**esphome-pulsar-nixie**](https://github.com/markusressel/esphome-pulsar-nixie) is an open source
 > firmware that replaces the original one: animations, brightness for each tube, any number from Home Assistant on the
-> tubes, and an estimate of the tube wear. It only supports the board "IN-16x6 v1.0".
+> tubes, and an estimate of the tube wear. Check its repository for the
+> [supported hardware revisions](https://github.com/markusressel/esphome-pulsar-nixie#supported-hardware).
 
 ## Which one do I need?
 
