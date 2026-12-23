@@ -6,7 +6,7 @@ default:
 
 # Installs the test dependencies into .venv
 sync:
-    uv sync --all-groups
+    uv sync --locked --all-groups
 
 # Runs the tests
 test: sync
