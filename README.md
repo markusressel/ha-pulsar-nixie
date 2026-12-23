@@ -7,6 +7,14 @@ the same local HTTP API, without the cloud.
 
 Product Link: https://www.etsy.com/de-en/listing/1688699031/nixie-tube-clock-pulsar-in-16-6-tubes
 
+## Supported hardware
+
+This integration is for the clock with six IN-16 tubes (board "IN-16x6 v1.0", printed on the board) and its **original firmware**.
+
+There is also [esphome-pulsar-nixie](https://github.com/markusressel/esphome-pulsar-nixie), an ESPHome firmware that
+**replaces** the original one on the same board. A clock with that firmware connects through the ESPHome integration of
+Home Assistant and doesn't work with this one.
+
 
 ## Entities
 
@@ -35,7 +43,7 @@ Notes:
 - The LED light turns on again with the effect it had before it was turned off. Choosing a color switches to
   "Static color" unless the effect shows the color ("Static color", "Fade").
 
-Tested with firmware `6c3sq-1.4.0`.
+Tested with firmware `6c3sq-1.4.0` on the board "IN-16x6 v1.0".
 
 ## Installation
 
