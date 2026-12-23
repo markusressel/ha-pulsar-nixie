@@ -9,7 +9,7 @@ dev = [
     # comes with the Home Assistant the tests run against. Update both together: habluetooth isn't pinned by it, and a
     # newer one doesn't fit its test helpers.
     "pytest-homeassistant-custom-component==0.13.372",
-    "habluetooth==7.1.2",
+    "habluetooth==9.0.0",
 ]
 
 [tool.pytest.ini_options]
