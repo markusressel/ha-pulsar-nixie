@@ -9,7 +9,7 @@
 
 <div align="center">
 
-[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
+[![Marketplace](https://img.shields.io/badge/Marketplace-custom_repository-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace/)
 [![Home Assistant](https://img.shields.io/badge/Home_Assistant-2025.2+-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![CI](https://github.com/markusressel/ha-pulsar-nixie/actions/workflows/ci.yml/badge.svg)](https://github.com/markusressel/ha-pulsar-nixie/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/markusressel/ha-pulsar-nixie)](https://github.com/markusressel/ha-pulsar-nixie/releases)
@@ -40,11 +40,11 @@ page through the same local HTTP API.
 | | ha-pulsar-nixie (this one) | [esphome-pulsar-nixie](https://github.com/markusressel/esphome-pulsar-nixie) |
 |---|---|---|
 | Firmware of the clock | **The original one stays** | Replaced by an open source one |
-| Installation | With HACS, the clock stays closed | Over USB, the tubes have to come out once |
+| Installation | From the Home Assistant Marketplace, the clock stays closed | Over USB, the tubes have to come out once |
 | Integration | This one, asks the clock every 30 seconds | **None to install**: uses the ESPHome integration of Home Assistant, changes arrive at once |
 | Timer | ✅ Yes | ✅ Yes |
 | Date on the tubes | ✅ Yes | ✅ Yes |
-| Temperature on the tubes | ✅ Yes | ❌ No, but an automation can show it |
+| Temperature on the tubes | ✅ Yes | ✅ Yes |
 | 12 hour display | ✅ Yes | ✅ Yes |
 | Night times | ✅ Yes | ❌ No, use an automation |
 | Web interface of the clock | ✅ Yes | ❌ No, use Home Assistant |
@@ -63,13 +63,20 @@ They don't work together: this integration needs the original firmware.
 
 ## Installation
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=markusressel&repository=ha-pulsar-nixie&category=integration)
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=markusressel&repository=ha-pulsar-nixie&category=integration)
 
-1. With [HACS](https://hacs.xyz/): use the button above, or add this repository as a custom repository (type "Integration").
-   Without HACS: copy `custom_components/pulsar_nixie` into the `custom_components` directory of your configuration.
+1. Use the button above, or open Settings > Marketplace, select "Add from link" and enter
+   `https://github.com/markusressel/ha-pulsar-nixie`. The [Marketplace](https://www.home-assistant.io/integrations/marketplace/)
+   is part of Home Assistant since 2026.11, and replaces HACS.
 2. Install "PulsarNixieClock" and restart Home Assistant.
 3. Home Assistant discovers the clock, as long as its hostname starts with "nixie". Otherwise add the integration under
    Settings > Devices & services, with the IP address or hostname of the clock.
+
+> [!NOTE]
+> **Home Assistant 2026.10 or older:** add this repository to [HACS](https://www.hacs.xyz/docs/use/) as a custom repository
+> (type "Integration"). When you update Home Assistant, it moves over to the Marketplace by itself.
+>
+> **By hand:** copy `custom_components/pulsar_nixie` into the `custom_components` directory of your configuration.
 
 ## Entities
 
