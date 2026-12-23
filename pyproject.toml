@@ -2,7 +2,7 @@
 name = "ha-pulsar-nixie"
 version = "0.1.0"
 description = "Home Assistant integration for the PulsarNixieClock"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 
 [dependency-groups]
 dev = [
