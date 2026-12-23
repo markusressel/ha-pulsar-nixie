@@ -42,7 +42,8 @@ page through the same local HTTP API.
 | Firmware of the clock | **The original one stays** | Replaced by an open source one |
 | Installation | With HACS, the clock stays closed | Over USB, the tubes have to come out once |
 | Integration | This one, asks the clock every 30 seconds | **None to install**: uses the ESPHome integration of Home Assistant, changes arrive at once |
-| Timer, date, 12 hour display, web interface | Yes | No |
+| Timer, date, 12 hour display | Yes | Yes |
+| Night times, web interface | Yes | No, use automations and Home Assistant |
 | Animations, brightness of each tube, showing any number, tube wear | No | Yes |
 
 They don't work together: this integration needs the original firmware.
