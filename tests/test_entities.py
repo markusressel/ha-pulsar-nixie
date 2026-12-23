@@ -20,7 +20,9 @@ async def setup(hass: HomeAssistant, clock, config_entry: MockConfigEntry) -> Mo
 
 
 async def test_entities_show_the_settings_of_the_clock(hass: HomeAssistant, setup) -> None:
-    assert hass.states.get("select.nixie_clock_time_zone").state == "(GMT+01:00) Berlin, Copenhagen, Paris, Prague, Rome"
+    assert (
+        hass.states.get("select.nixie_clock_time_zone").state == "(GMT+01:00) Berlin, Copenhagen, Paris, Prague, Rome"
+    )
     assert hass.states.get("select.nixie_clock_hour_format").state == "24h"
     assert hass.states.get("select.nixie_clock_nixie_effect").state == "flip_all"
     assert hass.states.get("select.nixie_clock_cathode_protection_period").state == "1min"
@@ -55,9 +57,7 @@ async def test_sensors_are_unavailable_without_the_monitor_page(
     assert hass.states.get("select.nixie_clock_dot_mode").state == "off"
 
 
-async def test_a_change_saves_its_whole_group(
-    hass: HomeAssistant, setup, aioclient_mock: AiohttpClientMocker
-) -> None:
+async def test_a_change_saves_its_whole_group(hass: HomeAssistant, setup, aioclient_mock: AiohttpClientMocker) -> None:
     await hass.services.async_call(
         "select", "select_option", {ATTR_ENTITY_ID: "select.nixie_clock_dot_mode", "option": "blink"}, blocking=True
     )
@@ -98,9 +98,7 @@ async def test_lamps_at_night_can_be_switched_off(
 async def test_consecutive_changes_keep_each_other(
     hass: HomeAssistant, setup, aioclient_mock: AiohttpClientMocker
 ) -> None:
-    await hass.services.async_call(
-        "switch", "turn_on", {ATTR_ENTITY_ID: "switch.nixie_clock_humidity"}, blocking=True
-    )
+    await hass.services.async_call("switch", "turn_on", {ATTR_ENTITY_ID: "switch.nixie_clock_humidity"}, blocking=True)
     await hass.services.async_call(
         "time", "set_value", {ATTR_ENTITY_ID: "time.nixie_clock_night_to", "time": "06:30:00"}, blocking=True
     )
@@ -135,10 +133,14 @@ async def test_saving_the_time_settings_sets_the_time(
 async def test_led_turns_on_with_the_mode_it_had(
     hass: HomeAssistant, setup, aioclient_mock: AiohttpClientMocker
 ) -> None:
-    await hass.services.async_call("light", "turn_off", {ATTR_ENTITY_ID: "light.nixie_clock_led_backlight"}, blocking=True)
+    await hass.services.async_call(
+        "light", "turn_off", {ATTR_ENTITY_ID: "light.nixie_clock_led_backlight"}, blocking=True
+    )
     assert hass.states.get("light.nixie_clock_led_backlight").state == "off"
 
-    await hass.services.async_call("light", "turn_on", {ATTR_ENTITY_ID: "light.nixie_clock_led_backlight"}, blocking=True)
+    await hass.services.async_call(
+        "light", "turn_on", {ATTR_ENTITY_ID: "light.nixie_clock_led_backlight"}, blocking=True
+    )
 
     assert [form["led_mode"] for form in saved_forms(aioclient_mock, "/save-led-settings")] == ["0", "3"]
 

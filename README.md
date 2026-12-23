@@ -1,20 +1,66 @@
-# PulsarNixieClock for Home Assistant
+<h1 align="center">
+  <img src="assets/icon.svg" width="128" height="128" alt="The icon of ha-pulsar-nixie: a nixie tube that shows an 8">
+  <br>
+  PulsarNixieClock for Home Assistant
+  <br>
+</h1>
 
-A custom integration for the PulsarNixieClock. It controls the settings of the clock's configuration page through
-the same local HTTP API, without the cloud.
+<h4 align="center">Control the PulsarNixieClock with its original firmware, locally and without the cloud.</h4>
 
-<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/dc26b52f-6da8-4b92-8503-02cc8602415c" />
+<div align="center">
 
-Product Link: https://www.etsy.com/de-en/listing/1688699031/nixie-tube-clock-pulsar-in-16-6-tubes
+[![HACS](https://img.shields.io/badge/HACS-custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/)
+[![Home Assistant](https://img.shields.io/badge/Home_Assistant-2025.2+-18BCF2?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![CI](https://github.com/markusressel/ha-pulsar-nixie/actions/workflows/ci.yml/badge.svg)](https://github.com/markusressel/ha-pulsar-nixie/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/markusressel/ha-pulsar-nixie)](https://github.com/markusressel/ha-pulsar-nixie/releases)
+[![License](https://img.shields.io/badge/license-AGPLv3-blue.svg)](/LICENSE)
 
-## Supported hardware
+</div>
 
-This integration is for the clock with six IN-16 tubes (board "IN-16x6 v1.0", printed on the board) and its **original firmware**.
+<p align="center">
+  <a href="#installation"><b>Install</b></a> ·
+  <a href="#entities"><b>Entities</b></a> ·
+  <a href="https://github.com/markusressel/esphome-pulsar-nixie"><b>ESPHome firmware</b></a> ·
+  <a href="https://www.etsy.com/de-en/listing/1688699031/nixie-tube-clock-pulsar-in-16-6-tubes"><b>The clock on Etsy</b></a>
+</p>
 
-There is also [esphome-pulsar-nixie](https://github.com/markusressel/esphome-pulsar-nixie), an ESPHome firmware that
-**replaces** the original one on the same board. A clock with that firmware connects through the ESPHome integration of
-Home Assistant and doesn't work with this one.
+<p align="center"><img src="https://github.com/user-attachments/assets/dc26b52f-6da8-4b92-8503-02cc8602415c" width="420" alt="The PulsarNixieClock: six nixie tubes in a wooden case"></p>
 
+A custom integration for the PulsarNixieClock with six IN-16 tubes. It controls the settings of the clock's configuration
+page through the same local HTTP API.
+
+> [!TIP]
+> **Want more from your clock?** [**esphome-pulsar-nixie**](https://github.com/markusressel/esphome-pulsar-nixie) is an open source
+> firmware that replaces the original one: animations, brightness for each tube, any number from Home Assistant on the
+> tubes, and an estimate of the tube wear. It only supports the board "IN-16x6 v1.0".
+
+## Which one do I need?
+
+| | ha-pulsar-nixie (this one) | [esphome-pulsar-nixie](https://github.com/markusressel/esphome-pulsar-nixie) |
+|---|---|---|
+| Firmware of the clock | **The original one stays** | Replaced by an open source one |
+| Installation | With HACS, the clock stays closed | Over USB, the tubes have to come out once |
+| Connection to Home Assistant | This integration, asks the clock every 30 seconds | The ESPHome integration, changes arrive at once |
+| Timer, date, 12 hour display, web interface | Yes | No |
+| Animations, brightness of each tube, showing any number, tube wear | No | Yes |
+
+They don't work together: this integration needs the original firmware.
+
+## Requirements
+
+- Home Assistant 2025.2 or newer
+- A PulsarNixieClock with its original firmware, in the same network. Tested with firmware `6c3sq-1.4.0` on the board
+  "IN-16x6 v1.0" (printed on the board).
+
+## Installation
+
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=markusressel&repository=ha-pulsar-nixie&category=integration)
+
+1. With [HACS](https://hacs.xyz/): use the button above, or add this repository as a custom repository (type "Integration").
+   Without HACS: copy `custom_components/pulsar_nixie` into the `custom_components` directory of your configuration.
+2. Install "PulsarNixieClock" and restart Home Assistant.
+3. Home Assistant discovers the clock, as long as its hostname starts with "nixie". Otherwise add the integration under
+   Settings > Devices & services, with the IP address or hostname of the clock.
 
 ## Entities
 
@@ -35,7 +81,7 @@ Home Assistant and doesn't work with this one.
 Not included on purpose: the Wi-Fi settings (saving them restarts the clock, and a wrong value takes it off the
 network) and the firmware upload.
 
-Notes:
+### Good to know
 
 - The clock doesn't report changes by itself, so it is polled every 30 seconds.
 - Saving the time zone or hour format also sets the clock to Home Assistant's current time, like the configuration
@@ -43,20 +89,20 @@ Notes:
 - The LED light turns on again with the effect it had before it was turned off. Choosing a color switches to
   "Static color" unless the effect shows the color ("Static color", "Fade").
 
-Tested with firmware `6c3sq-1.4.0` on the board "IN-16x6 v1.0".
-
-## Installation
-
-With [HACS](https://hacs.xyz/): add this repository as a custom repository (type "Integration"), install
-"PulsarNixieClock" and restart Home Assistant. Without HACS, copy `custom_components/pulsar_nixie` into the
-`custom_components` directory of your Home Assistant configuration.
-
-Home Assistant discovers the clock (by its zeroconf announcement), as long as its hostname starts with "nixie".
-Otherwise add the integration under Settings > Devices & services, with the IP address or hostname of the clock.
-
 ## Development
 
+You need [uv](https://docs.astral.sh/uv/) and [just](https://github.com/casey/just).
+
 ```shell
-uv sync --all-groups
-uv run pytest
+just test      # runs the tests
+just lint      # ruff
+just format    # fixes what ruff can fix, and formats the code
 ```
+
+GitHub runs both for every push and pull request, and validates the integration with hassfest and the HACS action.
+
+This is a hobby project, not made or supported by the maker of the clock.
+
+## License
+
+[AGPL-3.0](LICENSE)

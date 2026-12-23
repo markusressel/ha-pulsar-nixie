@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from homeassistant.components.light import (
     ATTR_BRIGHTNESS,
@@ -48,9 +48,9 @@ class PulsarNixieLight(PulsarNixieEntity, LightEntity):
     """
 
     _attr_color_mode = ColorMode.RGB
-    _attr_supported_color_modes = {ColorMode.RGB}
+    _attr_supported_color_modes: ClassVar[set[ColorMode]] = {ColorMode.RGB}
     _attr_supported_features = LightEntityFeature.EFFECT
-    _attr_effect_list = list(EFFECTS)
+    _attr_effect_list: ClassVar[list[str]] = list(EFFECTS)
 
     def __init__(self, coordinator: PulsarNixieCoordinator) -> None:
         super().__init__(coordinator, "led")
